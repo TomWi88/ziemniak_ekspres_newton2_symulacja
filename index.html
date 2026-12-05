@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ziemniak Ekspres – II zasada dynamiki Newtona</title>
+<title>Ziemniak Ekspres – II zasada dynamiki Newtona (ruch tła)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -21,22 +21,42 @@ header p{font-size:1.05rem;margin:0}
 .scene-top{display:flex;justify-content:space-between;align-items:center;padding:5px 8px 11px;gap:8px;flex-wrap:wrap}
 .scene-top strong{font-size:1.1rem}
 .tag{background:#e5f4ff;border-radius:20px;padding:7px 11px;font-size:.86rem;font-weight:700}
-.scene{height:440px;position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(#8ed0f0 0%,#d7f4ff 58%,#b5e5f6 59%,#e9fbff 100%);border:3px solid #b7d9e9}
-.mountain{position:absolute;bottom:40%;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-bottom:160px solid #f5fcff;opacity:.95}
-.mountain:after{content:"";position:absolute;left:-72px;top:55px;border-left:72px solid transparent;border-right:72px solid transparent;border-bottom:88px solid #a9d0e3}
-.m1{left:3%}.m2{left:37%;transform:scale(.75)}.m3{right:1%;transform:scale(.9)}
-.tree{position:absolute;bottom:39%;font-size:46px;filter:drop-shadow(0 3px 1px #fff)}
-.t1{left:5%}.t2{right:7%;font-size:55px}.t3{left:30%;font-size:35px}
+
+/* Scena z paralaksą: wózek stoi wyśrodkowany, a warstwy tła przesuwają się cyklicznie */
+.scene{height:440px;position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(#7dc7ee 0%,#d7f4ff 57%,#bce8f8 58%,#e7f9ff 100%);border:3px solid #b7d9e9}
+.parallax-layer{position:absolute;left:0;right:0;top:0;bottom:0;will-change:transform;pointer-events:none}
+.parallax-strip{position:relative;height:100%;width:2400px}
+
+/* Warstwa 1: dalekie pasmo górskie */
+.far-mt{position:absolute;bottom:41%;width:0;height:0;border-left:150px solid transparent;border-right:150px solid transparent;border-bottom:165px solid #f4fcff;opacity:.92}
+.far-mt:after{content:"";position:absolute;left:-78px;top:58px;border-left:78px solid transparent;border-right:78px solid transparent;border-bottom:92px solid #b2d7e8}
+
+/* Warstwa 2: średni plan — budynki, wieże, domki i choinki */
+.bldg{position:absolute;bottom:39%;border-radius:7px 7px 0 0;border:2px solid #2a5b78;box-shadow:inset -6px 0 0 rgba(0,0,0,.07)}
+.bldg-roof{position:absolute;left:-4px;right:-4px;top:-12px;height:13px;border-radius:6px 6px 2px 2px;border:2px solid #2a5b78}
+.win-grid{position:absolute;left:7px;right:7px;top:10px;bottom:8px;display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.win{background:#fff8d6;border-radius:2px;border:1.5px solid #6b9ab5;opacity:.92}
+.sc-tree{position:absolute;bottom:38.5%;font-size:44px;filter:drop-shadow(0 3px 1px #fff);line-height:1}
+
+/* Warstwa 3: bliski plan — słupki/znaki i tor na lodzie */
+.pole{position:absolute;bottom:21%;width:6px;height:66px;background:#5a7f94;border-radius:3px}
+.pole:after{content:"";position:absolute;top:-4px;left:-6px;width:18px;height:10px;background:#ffd45e;border:2px solid #8a5e14;border-radius:3px}
 .ice-line{position:absolute;left:0;right:0;bottom:20%;height:2px;background:#fff;box-shadow:0 12px 0 #a9d9ed,0 27px 0 #fff}
-.track{position:absolute;bottom:17%;left:0;right:0;border-bottom:5px dashed #85c8e3}
-.cart-wrap{position:absolute;left:0;bottom:18%;width:310px;height:230px;will-change:transform;transition:filter .2s}
+.track{position:absolute;bottom:17%;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,#7cc0dc 0 16px,transparent 16px 32px);background-size:32px 5px;will-change:background-position}
+
+/* Pan Ziemniak w centrum sceny */
+.cart-wrap{position:absolute;left:50%;bottom:18%;width:217px;height:151px;margin-left:-108.5px;z-index:5;will-change:transform}
 .cart-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 3px #427a9560)}
-.speed-lines{position:absolute;left:-80px;top:80px;width:80px;height:55px;border-top:5px solid #fff;border-bottom:5px solid #fff;opacity:0;transform:skewX(-25deg);transition:opacity .15s}
-.cart-wrap.moving .speed-lines{opacity:.9}
-.speech{position:absolute;right:3%;top:8%;max-width:225px;background:#fff;border:3px solid #4d94bd;border-radius:18px;padding:10px 13px;font-weight:700;text-align:center;box-shadow:0 4px 0 #77b8d5;transform:rotate(2deg)}
+.speed-lines{position:absolute;left:-57px;top:55px;width:57px;height:38px;border-top:4px solid #fff;border-bottom:4px solid #fff;opacity:0;transform:skewX(-25deg);transition:opacity .15s}
+.speed-lines-right{position:absolute;right:-57px;top:55px;width:57px;height:38px;border-top:4px solid #fff;border-bottom:4px solid #fff;opacity:0;transform:skewX(25deg);transition:opacity .15s}
+.cart-wrap.moving-right .speed-lines{opacity:.9}
+.cart-wrap.moving-left .speed-lines-right{opacity:.9}
+
+.speech{position:absolute;right:3%;top:8%;max-width:230px;background:#fff;border:3px solid #4d94bd;border-radius:18px;padding:10px 13px;font-weight:700;text-align:center;box-shadow:0 4px 0 #77b8d5;transform:rotate(2deg);z-index:6}
 .speech:after{content:"";position:absolute;bottom:-13px;left:28px;border-width:13px 13px 0 0;border-style:solid;border-color:#fff transparent transparent transparent}
-.scene-caption{position:absolute;bottom:3%;left:12px;color:#245a78;font-weight:700;font-size:.9rem}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 2px}
+.scene-caption{position:absolute;bottom:3%;left:12px;color:#245a78;font-weight:700;font-size:.9rem;z-index:6;background:rgba(231,249,255,.78);padding:3px 8px;border-radius:8px}
+
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 2px}
 .metric{background:#e7f4fb;border-radius:12px;padding:9px;text-align:center;font-size:.86rem}
 .metric b{display:block;font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-weight:800;color:#075b91;font-size:1.3rem;margin-top:3px}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -56,44 +76,116 @@ button.gold{background:#f5b82e;color:#503b10;box-shadow:0 3px 0 #c88b18}
 h2{font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-weight:800;font-size:1.32rem;margin:0 0 10px;letter-spacing:.005em}
 .explain{line-height:1.65;font-size:.97rem}
 .big-quote{background:#fff0c7;border-left:5px solid #f2b72e;border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:700}
-.formula{text-align:center;background:#e7f4fb;padding:13px;border-radius:12px;font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:1.25rem;font-weight:800;margin:12px 0}
+.formula{text-align:center;background:#e7f4fb;padding:13px;border-radius:12px;font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:1.22rem;font-weight:800;margin:12px 0}
 .formula span{display:block;font-size:.88rem;font-weight:600;color:#2d5d7b;margin-top:4px}
 .tip{background:#e9f6e9;border-left:5px solid #5bab69;padding:11px 13px;border-radius:10px;line-height:1.5;margin-top:12px}
 .readout{background:#eaf4fa;border-radius:12px;padding:11px 14px;margin-top:10px;min-height:54px;line-height:1.52;font-size:.94rem;font-weight:500}
 .small{font-size:.85rem;color:#60798a;line-height:1.45}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.scene{height:390px}}
-@media(max-width:520px){.wrap{padding:14px 10px}.panel{padding:13px}.scene{height:330px}.cart-wrap{width:235px;height:180px}.speech{max-width:145px;font-size:.8rem}.controls{grid-template-columns:1fr}.metrics{gap:5px}.metric{font-size:.75rem;padding:7px 3px}.metric b{font-size:1rem}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.scene{height:390px}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wrap{padding:14px 10px}.panel{padding:13px}.scene{height:330px}.cart-wrap{width:165px;height:115px;margin-left:-82.5px}.speech{max-width:145px;font-size:.8rem}.controls{grid-template-columns:1fr}.metrics{gap:5px;grid-template-columns:repeat(2,1fr)}.metric{font-size:.78rem;padding:7px 5px}.metric b{font-size:1rem}}
+
+.speed-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#f0f7fb;border-radius:13px;padding:9px 12px;margin-bottom:10px}
+.speed-bar>strong{font-size:.92rem}
+.speed-pills{display:flex;gap:6px;flex-wrap:wrap}
+.speed-pill{padding:6px 11px;font-size:.82rem;border-radius:9px;background:#e3eef5;color:#244a61;box-shadow:0 2px 0 #b5cbd8;font-weight:700}
+.speed-pill.active{background:#1685bd;color:#fff;box-shadow:0 2px 0 #0c5d89}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <h1>🥔 ZIEMNIAK EKSPRES: TURBO! 🚀</h1>
-<p>II zasada dynamiki Newtona. Jak mocno trzeba popchnąć bulwę, żeby zrobiła furorę na lodowisku?</p>
+<p>II zasada dynamiki Newtona. Wózek w centrum kadru, a otoczenie przyspiesza razem z prędkością!</p>
 </header>
 
 <div class="layout">
 <main class="panel scene-panel">
 <div class="scene-top"><strong id="surfaceTitle">⚡ Tor przyspieszeń: im większa siła, tym większy kop!</strong><span class="tag" id="statusTag">GOTOWY DO TESTU</span></div>
 <div class="scene" id="scene">
-<div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div>
-<div class="tree t1">🌲</div><div class="tree t2">🌲</div><div class="tree t3">🌲</div>
+<div class="parallax-layer" id="layerFar">
+  <div class="parallax-strip" id="stripFar">
+    <div class="far-mt" style="left:40px;transform:scale(1.05)"></div>
+    <div class="far-mt" style="left:290px;transform:scale(.82)"></div>
+    <div class="far-mt" style="left:530px;transform:scale(1.12)"></div>
+    <div class="far-mt" style="left:790px;transform:scale(.76)"></div>
+    <div class="far-mt" style="left:1020px;transform:scale(1.0)"></div>
+    <div class="far-mt" style="left:1240px;transform:scale(1.05)"></div>
+    <div class="far-mt" style="left:1490px;transform:scale(.82)"></div>
+    <div class="far-mt" style="left:1730px;transform:scale(1.12)"></div>
+    <div class="far-mt" style="left:1990px;transform:scale(.76)"></div>
+    <div class="far-mt" style="left:2220px;transform:scale(1.0)"></div>
+  </div>
+</div>
+<div class="parallax-layer" id="layerMid">
+  <div class="parallax-strip" id="stripMid">
+    <!-- Sekcja A (0..1200px) -->
+    <div class="sc-tree" style="left:35px">🌲</div>
+    <div class="bldg" style="left:90px;width:68px;height:78px;background:#f7c58b"><div class="bldg-roof" style="background:#d95b43"></div><div class="win-grid"><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div></div></div>
+    <div class="sc-tree" style="left:175px;font-size:36px">🌲</div>
+    <div class="bldg" style="left:235px;width:54px;height:112px;background:#b7d9ec"><div class="bldg-roof" style="background:#4b7fa1"></div><div class="win-grid"><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div></div></div>
+    <div class="bldg" style="left:295px;width:62px;height:86px;background:#f5df8c"><div class="bldg-roof" style="background:#c97a2b"></div><div class="win-grid"><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div></div></div>
+    <div class="sc-tree" style="left:385px;font-size:50px">🌲</div>
+    <div class="bldg" style="left:465px;width:76px;height:66px;background:#d8ebc4"><div class="bldg-roof" style="background:#5b8f4d"></div><div class="win-grid"><div class="win"></div><div class="win"></div></div></div>
+    <div class="sc-tree" style="left:565px;font-size:40px">🌲</div>
+    <div class="bldg" style="left:635px;width:58px;height:124px;background:#e4c7f2"><div class="bldg-roof" style="background:#7d529c"></div><div class="win-grid"><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div></div></div>
+    <div class="sc-tree" style="left:725px;font-size:48px">🌲</div>
+    <div class="bldg" style="left:800px;width:72px;height:84px;background:#f7c58b"><div class="bldg-roof" style="background:#d95b43"></div><div class="win-grid"><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div></div></div>
+    <div class="sc-tree" style="left:905px;font-size:38px">🌲</div>
+    <div class="bldg" style="left:970px;width:64px;height:98px;background:#b7d9ec"><div class="bldg-roof" style="background:#4b7fa1"></div><div class="win-grid"><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div></div></div>
+    <div class="sc-tree" style="left:1080px;font-size:46px">🌲</div>
+
+    <!-- Sekcja B (1200..2400px — identyczny układ dla płynnej pętli) -->
+    <div class="sc-tree" style="left:1235px">🌲</div>
+    <div class="bldg" style="left:1290px;width:68px;height:78px;background:#f7c58b"><div class="bldg-roof" style="background:#d95b43"></div><div class="win-grid"><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div></div></div>
+    <div class="sc-tree" style="left:1375px;font-size:36px">🌲</div>
+    <div class="bldg" style="left:1435px;width:54px;height:112px;background:#b7d9ec"><div class="bldg-roof" style="background:#4b7fa1"></div><div class="win-grid"><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div></div></div>
+    <div class="bldg" style="left:1495px;width:62px;height:86px;background:#f5df8c"><div class="bldg-roof" style="background:#c97a2b"></div><div class="win-grid"><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div></div></div>
+    <div class="sc-tree" style="left:1585px;font-size:50px">🌲</div>
+    <div class="bldg" style="left:1665px;width:76px;height:66px;background:#d8ebc4"><div class="bldg-roof" style="background:#5b8f4d"></div><div class="win-grid"><div class="win"></div><div class="win"></div></div></div>
+    <div class="sc-tree" style="left:1765px;font-size:40px">🌲</div>
+    <div class="bldg" style="left:1835px;width:58px;height:124px;background:#e4c7f2"><div class="bldg-roof" style="background:#7d529c"></div><div class="win-grid"><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div></div></div>
+    <div class="sc-tree" style="left:1925px;font-size:48px">🌲</div>
+    <div class="bldg" style="left:2000px;width:72px;height:84px;background:#f7c58b"><div class="bldg-roof" style="background:#d95b43"></div><div class="win-grid"><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div></div></div>
+    <div class="sc-tree" style="left:2105px;font-size:38px">🌲</div>
+    <div class="bldg" style="left:2170px;width:64px;height:98px;background:#b7d9ec"><div class="bldg-roof" style="background:#4b7fa1"></div><div class="win-grid"><div class="win"></div><div class="win"></div><div class="win"></div><div class="win"></div></div></div>
+    <div class="sc-tree" style="left:2280px;font-size:46px">🌲</div>
+  </div>
+</div>
+<div class="parallax-layer" id="layerNear">
+  <div class="parallax-strip" id="stripNear">
+    <div class="pole" style="left:110px"></div>
+    <div class="pole" style="left:360px"></div>
+    <div class="pole" style="left:610px"></div>
+    <div class="pole" style="left:860px"></div>
+    <div class="pole" style="left:1110px"></div>
+    <div class="pole" style="left:1310px"></div>
+    <div class="pole" style="left:1560px"></div>
+    <div class="pole" style="left:1810px"></div>
+    <div class="pole" style="left:2060px"></div>
+    <div class="pole" style="left:2310px"></div>
+  </div>
+</div>
 <div class="ice-line"></div><div class="track"></div>
 <div class="speech" id="speech">„Ustaw siłę i masę! Zobaczymy, jakie przeciążenie wytrzymam!”</div>
 <div class="cart-wrap" id="cart">
 <div class="speed-lines"></div>
-<svg class="cart-svg" viewBox="0 0 330 230" role="img" aria-label="Ziemniak w wózku sklepowym testujący przyspieszenie">
-  <ellipse cx="166" cy="205" rx="125" ry="12" fill="#609bb3" opacity=".35"/>
-  <path d="M66 158 L282 158 L265 190 L87 190 Z" fill="#314e61" stroke="#17384d" stroke-width="7"/>
-  <path d="M86 183 L75 203 M261 183 L275 203" stroke="#24485d" stroke-width="9" stroke-linecap="round"/>
-  <circle cx="105" cy="202" r="18" fill="#253b4b"/><circle cx="105" cy="202" r="7" fill="#e7f5fa"/>
-  <circle cx="257" cy="202" r="18" fill="#253b4b"/><circle cx="257" cy="202" r="7" fill="#e7f5fa"/>
-  <path d="M62 88 L285 88 L267 166 Q264 176 251 176 L99 176 Q87 176 83 165 Z" fill="#8fc7d9" stroke="#254b61" stroke-width="7"/>
-  <path d="M74 111 L278 111 M80 135 L273 135 M87 158 L268 158 M112 91 L121 173 M157 91 L160 174 M204 91 L201 174 M248 91 L240 174" stroke="#e9faff" stroke-width="5" opacity=".95"/>
-  <path d="M57 89 L34 57 L12 57" fill="none" stroke="#344f61" stroke-width="11" stroke-linecap="round"/>
-  <path d="M48 91 L30 58" stroke="#e84e45" stroke-width="14" stroke-linecap="round"/>
-  <!-- Ciało Pana Ziemniaka (skaluje się lekko wraz z masą!) -->
-  <g id="potatoBody" transform="translate(166,70) scale(1) translate(-166,-70)">
+<div class="speed-lines-right"></div>
+<svg class="cart-svg" viewBox="0 0 330 230" role="img" aria-label="Pan Ziemniak w wózku sklepowym">
+  <defs>
+    <linearGradient id="basketGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9dbea"/><stop offset="1" stop-color="#7ab9cf"/></linearGradient>
+    <clipPath id="basketClip"><path d="M58 104 L288 104 L270 172 Q267 180 255 180 L98 180 Q86 180 83 171 Z"/></clipPath>
+  </defs>
+  <!-- cień pod wózkiem -->
+  <ellipse cx="172" cy="222" rx="118" ry="7" fill="#2f6f8f" opacity=".28"/>
+  <!-- rączka (tył wózka, po lewej) -->
+  <path d="M60 106 L38 70 L14 70" fill="none" stroke="#2f4a5c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 70 L34 70" fill="none" stroke="#e84e45" stroke-width="13" stroke-linecap="round"/>
+  <!-- podwozie -->
+  <path d="M96 180 L104 196 M256 180 L248 196" stroke="#24485d" stroke-width="8" stroke-linecap="round"/>
+  <path d="M84 190 L272 190" stroke="#2f4a5c" stroke-width="7" stroke-linecap="round"/>
+  <!-- ziemniak siedzi w koszu: rysowany PRZED przodem kosza -->
+  <g transform="translate(0,-14)">
+  <g id="potatoBody" transform="translate(166,78) scale(1) translate(-166,-78)">
     <path d="M111 83 Q103 27 151 19 Q202 10 220 54 Q231 91 206 110 Q172 130 133 109 Q112 101 111 83Z" fill="#c98a43" stroke="#8a572c" stroke-width="5"/>
     <path d="M126 41 Q150 22 184 35" fill="none" stroke="#e8b66d" stroke-width="7" stroke-linecap="round"/>
     <ellipse id="eyeL" cx="145" cy="67" rx="8" ry="11" fill="#fff"/><ellipse id="eyeR" cx="184" cy="67" rx="8" ry="11" fill="#fff"/>
@@ -110,18 +202,30 @@ h2{font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
   </g>
   <path d="M129 111 Q165 124 205 109" stroke="#e94c4c" stroke-width="12" fill="none"/>
   <path d="M129 117 L205 117" stroke="#fff" stroke-width="3" opacity=".7"/>
-  <rect x="115" y="130" width="133" height="31" rx="6" fill="#d9473f" stroke="#8c2928" stroke-width="3"/>
-  <text x="181" y="151" text-anchor="middle" font-family="'Inter Tight',sans-serif" font-size="15.5" font-weight="900" letter-spacing="0.4" fill="white">ZIEMNIAK EXPRESS</text>
-  <path d="M230 132 L222 146 L233 146 L225 158 L245 140 L234 140 L241 132Z" fill="#ffdf4c"/>
+  </g>
+  <!-- przód kosza zasłania dolną część ziemniaka -->
+  <path d="M58 104 L288 104 L270 172 Q267 180 255 180 L98 180 Q86 180 83 171 Z" fill="url(#basketGrad)" stroke="#254b61" stroke-width="6" stroke-linejoin="round"/>
+  <g clip-path="url(#basketClip)" stroke="#e9faff" stroke-width="4" opacity=".9" fill="none">
+    <path d="M50 125 L295 125 M50 146 L295 146 M50 166 L295 166"/>
+    <path d="M110 104 L116 182 M160 104 L162 182 M210 104 L208 182 M254 104 L248 182"/>
+  </g>
+  <!-- górna krawędź kosza -->
+  <rect x="53" y="99" width="240" height="10" rx="5" fill="#5aa0bd" stroke="#254b61" stroke-width="4"/>
+  <!-- błyskawica -->
+  <path d="M236 122 L228 137 L238 137 L230 152 L250 132 L239 132 L246 122Z" fill="#ffdf4c" stroke="#b58a00" stroke-width="2" stroke-linejoin="round"/>
+  <!-- koła (obracają się wraz z tłem) -->
+  <g id="wheelL"><circle cx="106" cy="205" r="15" fill="#253b4b" stroke="#142633" stroke-width="3"/><circle cx="106" cy="205" r="6" fill="#e7f5fa"/><path d="M106 192 L106 218 M93 205 L119 205" stroke="#6d8ea1" stroke-width="2.5"/></g>
+  <g id="wheelR"><circle cx="246" cy="205" r="15" fill="#253b4b" stroke="#142633" stroke-width="3"/><circle cx="246" cy="205" r="6" fill="#e7f5fa"/><path d="M246 192 L246 218 M233 205 L259 205" stroke="#6d8ea1" stroke-width="2.5"/></g>
 </svg>
 </div>
 <div class="scene-caption" id="sceneCaption">Wzór na żywo: a = F_wyp / m = 0,0 N / 10 kg = 0,00 m/s²</div>
 </div>
 
-<div class="metrics">
+<div class="metrics" style="grid-template-columns:repeat(4,1fr)">
 <div class="metric">Przyspieszenie (a)<b id="aRead">0,00 m/s²</b></div>
 <div class="metric">Siła wypadkowa (F<sub>wyp</sub>)<b id="fRead">0,0 N</b></div>
 <div class="metric">Aktualna prędkość (v)<b id="vRead">0,0 m/s</b></div>
+<div class="metric">Przebyta droga<b id="sRead">0,0 m</b></div>
 </div>
 <div class="controls">
 <div class="control"><div class="control-head"><label for="push">💪 Siła popychająca</label><output id="pushOut">20 N</output></div><input id="push" type="range" min="-60" max="60" step="1" value="20"><p class="hint">Większa siła = większe przyspieszenie! Podwój siłę przy tej samej masie, a przyspieszenie też się podwoi.</p></div>
@@ -129,7 +233,7 @@ h2{font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
 <div class="control"><div class="control-head"><label for="friction">🧊 Siła oporu (tarcie)</label><output id="frictionOut">0 N</output></div><input id="friction" type="range" min="0" max="25" value="0"><p class="hint">Opór odejmuje się od siły popychającej. Dopiero nadwyżka siły daje przyspieszenie!</p></div>
 <div class="control"><strong>🧪 Szybkie porównania (1 klik!)</strong>
 <div class="presets">
-<button type="button" class="preset-btn" id="pLight">  Lekka pyra (5 kg, 20 N)</button>
+<button type="button" class="preset-btn" id="pLight">🥔 Lekka pyra (5 kg, 20 N)</button>
 <button type="button" class="preset-btn" id="pHeavy">🐘 Mega pyra (20 kg, 20 N)</button>
 <button type="button" class="preset-btn" id="pTurbo">🔥 Podwójna siła (5 kg, 40 N)</button>
 </div>
@@ -171,50 +275,43 @@ To, jak gwałtownie Pan Ziemniak wystrzeli do przodu, zależy od dwóch rzeczy:
 </div>
 <script>
 (()=>{
+
 const $=id=>document.getElementById(id);
-const state={x:70,v:0,running:false,last:0,rafId:null};
+const state={bgOffset:0,s:0,v:0,timeScale:1,running:false,last:0,rafId:null};
 const read=id=>Number($(id).value);
 const fmt=(n,d=1)=>n.toFixed(d).replace('.',',');
+const PERIOD=1200;
 
-function getBounds(){
- const scene=$('scene'),cart=$('cart');
- const minX=8;
- const maxX=Math.max(minX,scene.clientWidth-cart.offsetWidth-12);
- return {minX,maxX};
+function wrapMod(val,mod){
+ return ((val%mod)+mod)%mod;
 }
 
-function values(){
- const m=read('mass'),p=read('push'),r=read('friction');
- const moving=Math.abs(state.v)>.005;
- let resist=0;
- if(moving){
-   resist=-Math.sign(state.v)*r;
- }else{
-   resist=Math.abs(p)<=r?-p:-Math.sign(p)*r;
- }
- const net=p+resist;
- return {m,p,r,net,a:net/m};
-}
+function drawScenery(){
+ // Gdy wózek jedzie w prawo (+v), tło przesuwa się w lewo (-bgOffset) z efektem paralaksy
+ const farX=-wrapMod(state.bgOffset*0.28,PERIOD);
+ const midX=-wrapMod(state.bgOffset*0.65,PERIOD);
+ const nearX=-wrapMod(state.bgOffset*1.15,PERIOD);
+ $('stripFar').style.transform=`translate3d(${farX.toFixed(1)}px,0,0)`;
+ $('stripMid').style.transform=`translate3d(${midX.toFixed(1)}px,0,0)`;
+ $('stripNear').style.transform=`translate3d(${nearX.toFixed(1)}px,0,0)`;
+ // tor (przerywana linia) jedzie z prędkością najbliższej warstwy
+ const trk=document.querySelector('.track');
+ if(trk)trk.style.backgroundPosition=`${(-wrapMod(state.bgOffset*1.15,32)).toFixed(1)}px 0`;
+ // koła kręcą się zgodnie z ruchem podłoża (promień koła ≈ 10 px na ekranie)
+ const ang=(state.bgOffset*1.15/10)*(180/Math.PI);
+ const wl=$('wheelL'),wr=$('wheelR');
+ if(wl)wl.setAttribute('transform',`rotate(${ang.toFixed(1)} 106 205)`);
+ if(wr)wr.setAttribute('transform',`rotate(${ang.toFixed(1)} 246 205)`);
 
-function labels(){
- const m=read('mass'),p=read('push'),r=read('friction');
- $('massOut').textContent=m+' kg';
- $('pushOut').textContent=p+' N';
- $('frictionOut').textContent=r+' N';
-
- // Delikatne skalowanie rozmiaru Pana Ziemniaka w zależności od wybranej masy (2..30 kg -> skala 0.86..1.16)
- const scale=(0.86+((m-2)/28)*0.30).toFixed(3);
- $('potatoBody').setAttribute('transform',`translate(166,78) scale(${scale}) translate(-166,-78)`);
-
- $('surfaceTitle').textContent=r===0
-   ?'⚡ Tor przyspieszeń: im większa siła, tym większy kop!'
-   :`🧊 Tor z oporem (${r} N): liczy się siła wypadkowa!`;
+ // Subtelne drganie wózka przy dużym przyspieszeniu, ale bez uciekania z centrum ekranu
+ const q=values();
+ const jitter=state.running?Math.sin(performance.now()*0.045)*Math.min(2.5,Math.abs(q.a)*0.18):0;
+ $('cart').style.transform=`translate3d(0,${jitter.toFixed(1)}px,0)`;
 }
 
 function updateFace(a,v){
  const absA=Math.abs(a);
  const dir=a>0.02?1:(a<-0.02?-1:(v>=0?1:-1));
- // Stopień intensywności przyspieszenia (0 = brak, 1 = ekstremalne ~12+ m/s²)
  const t=Math.min(1,absA/12);
 
  const eyeL=$('eyeL'),eyeR=$('eyeR');
@@ -275,15 +372,45 @@ function updateFace(a,v){
  }
 }
 
+
+function values(){
+ const m=read('mass'),p=read('push'),r=read('friction');
+ const moving=Math.abs(state.v)>.005;
+ let resist=0;
+ if(moving){
+   resist=-Math.sign(state.v)*r;
+ }else{
+   resist=Math.abs(p)<=r?-p:-Math.sign(p)*r;
+ }
+ const net=p+resist;
+ return {m,p,r,net,a:net/m};
+}
+
+function labels(){
+ const m=read('mass'),p=read('push'),r=read('friction');
+ $('massOut').textContent=m+' kg';
+ $('pushOut').textContent=p+' N';
+ $('frictionOut').textContent=r+' N';
+
+ const scale=(0.86+((m-2)/28)*0.30).toFixed(3);
+ $('potatoBody').setAttribute('transform',`translate(166,78) scale(${scale}) translate(-166,-78)`);
+
+ $('surfaceTitle').textContent=r===0
+   ?'⚡ Tor przyspieszeń: im większa siła, tym większy kop!'
+   :`🧊 Tor z oporem (${r} N): liczy się siła wypadkowa!`;
+}
+
 function update(){
  const q=values();
  $('aRead').textContent=fmt(q.a,2)+' m/s²';
  $('fRead').textContent=fmt(q.net,1)+' N';
  $('vRead').textContent=fmt(state.v,1)+' m/s';
+ $('sRead').textContent=fmt(state.s,1)+' m';
  $('sceneCaption').textContent=`Wzór na żywo: a = F_wyp / m = ${fmt(q.net,1)} N / ${q.m} kg = ${fmt(q.a,2)} m/s²`;
 
  updateFace(q.a,state.v);
- $('cart').classList.toggle('moving',Math.abs(state.v)>.15);
+ $('cart').classList.toggle('moving-right',state.v>.15);
+ $('cart').classList.toggle('moving-left',state.v<-.15);
  $('statusTag').textContent=state.running?'POMIAR W TOKU':'PAUZA / GOTOWY';
 
  const absA=Math.abs(q.a);
@@ -307,17 +434,11 @@ function update(){
  }
 }
 
-function drawPosition(){
- const cart=$('cart');
- const {minX,maxX}=getBounds();
- state.x=Math.max(minX,Math.min(maxX,state.x));
- cart.style.transform=`translateX(${state.x}px)`;
-}
-
 function loop(t){
  if(!state.running){state.rafId=null;return;}
- const dt=Math.min((t-state.last)/1000,.035);
+ const rawDt=Math.min((t-state.last)/1000,.035);
  state.last=t;
+ const dt=rawDt*state.timeScale;
  const q=values(),oldV=state.v;
  let nextV=oldV+q.a*dt;
 
@@ -327,14 +448,12 @@ function loop(t){
  if(Math.abs(nextV)<.008 && Math.abs(q.p)<=q.r){
    nextV=0;
  }
+ const avgV=0.5*(oldV+nextV);
  state.v=nextV;
+ state.s+=Math.abs(avgV)*dt;
+ state.bgOffset+=avgV*52*dt;
 
- state.x+=state.v*34*dt;
- const {minX,maxX}=getBounds();
- if(state.x>maxX)state.x=minX;
- if(state.x<minX)state.x=maxX;
-
- drawPosition();
+ drawScenery();
  update();
  state.rafId=requestAnimationFrame(loop);
 }
@@ -352,9 +471,10 @@ function applyPreset(m,p,r=0){
  $('push').value=p;
  $('friction').value=r;
  state.v=0;
- state.x=70;
+ state.s=0;
+ state.bgOffset=0;
  labels();
- drawPosition();
+ drawScenery();
  update();
 }
 
@@ -370,6 +490,7 @@ $('pauseBtn').onclick=()=>{
  state.running=false;
  if(state.rafId)cancelAnimationFrame(state.rafId);
  state.rafId=null;
+ drawScenery();
  update();
 };
 $('resetBtn').onclick=()=>{
@@ -380,6 +501,7 @@ $('resetBtn').onclick=()=>{
 };
 $('zeroVelBtn').onclick=()=>{
  state.v=0;
+ drawScenery();
  update();
 };
 
@@ -391,9 +513,14 @@ $('pTurbo').onclick=()=>applyPreset(5,40,0);
  labels();
  update();
 }));
-window.addEventListener('resize',drawPosition);
+document.querySelectorAll('.speed-pill').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+   state.timeScale=Number(btn.dataset.scale)||1;
+   document.querySelectorAll('.speed-pill').forEach(b=>b.classList.toggle('active',b===btn));
+ });
+});
 labels();
-drawPosition();
+drawScenery();
 update();
 })();
 </script>
